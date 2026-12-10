@@ -7,14 +7,16 @@ SRCS := $(shell find . -type f -name '*.py' \
 	-not -path './.git/*' \
 	! -name 'start.py')
 
-BINS := $(patsubst ./%.py,$(BIN_DIR)/%.epp,$(SRCS))
+VPATH := $(sort $(dir $(SRCS)))
+
+BINS := $(addprefix $(BIN_DIR)/,$(notdir $(SRCS:.py=.epp)))
 
 .PHONY: all clean
 
 all: $(BINS)
 
 $(BIN_DIR)/%.epp: %.py
-	@mkdir -p $(dir $@)
+	@mkdir -p $(BIN_DIR)
 	$(CC) $< -o $@
 
 clean:
